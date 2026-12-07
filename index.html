@@ -408,6 +408,121 @@ td, th {
     // Codice JavaScript per traduzioni e gestione classifica disponibile nel documento completo
   </script>
 </body>
+  <!-- PULSANTE DISCORD AGGIORNATO -->
+<div style="text-align: center; margin: 20px 0;">
+  <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" 
+     style="background-color: #5865F2; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
+    Entra nel Server Discord
+  </a>
+</div>
+
+<!-- SEZIONE CONVALIDA PUNTI & INVIO SCREEN -->
+<div style="background: #1e293b; color: white; padding: 20px; border-radius: 12px; max-width: 500px; margin: 20px auto; font-family: sans-serif;">
+  <h2>🔒 Convalida Punti & Invio Screen Privato</h2>
+  <p>Per evitare screen vecchi o falsi, scrivi nella chat di Roblox il seguente <strong>Codice Orario</strong> prima di fare lo screenshot.</p>
+  
+  <div style="background: #0f172a; padding: 15px; border-radius: 8px; text-align: center; margin: 15px 0;">
+    <span style="font-size: 14px; color: #94a3b8;">Codice valido per quest'ora:</span><br>
+    <strong id="codice-orario" style="font-size: 24px; color: #38bdf8; letter-spacing: 2px;">CARICAMENTO...</strong>
+  </div>
+
+  <!-- MODULO DI INVIO -->
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <input type="text" id="roblox-username" placeholder="Il tuo Nickname Roblox" required 
+           style="padding: 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: white;">
+    
+    <input type="file" id="screen-file" accept="image/*" required 
+           style="padding: 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: white;">
+    
+    <button id="btn-invia" onclick="inviaScreen()" 
+            style="background-color: #10b981; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px;">
+      📤 Invia Screen (Solo Admin)
+    </button>
+  </div>
+  <p id="stato-invio" style="margin-top: 10px; font-weight: bold; text-align: center;"></p>
+</div>
+
+<script>
+  // 1. GENERAZIONE AUTOMATICA DEL CODICE ORARIO
+  function aggiornaCodiceOrario() {
+    const oraAttuale = new Date();
+    const giorno = oraAttuale.getDate().toString().padStart(2, '0');
+    const ora = oraAttuale.getHours().toString().padStart(2, '0');
+    // Genera un codice unico che cambia ogni ora (es. TW-0718-84)
+    const chiave = ((oraAttuale.getDate() * 17 + oraAttuale.getHours() * 31) % 89) + 10;
+    const codice = `TW-${giorno}${ora}-${chiave}`;
+    
+    document.getElementById("codice-orario").innerText = codice;
+    return codice;
+  }
+
+  // Avvia subito il codice orario e lo ricontrolla ogni minuto
+  aggiornaCodiceOrario();
+  setInterval(aggiornaCodiceOrario, 60000);
+
+  // 2. INVIO SCREENSHOT AL TUO WEBHOOK DISCORD
+  async function inviaScreen() {
+    const username = document.getElementById("roblox-username").value.trim();
+    const fileInput = document.getElementById("screen-file");
+    const file = fileInput.files[0];
+    const stato = document.getElementById("stato-invio");
+    const btn = document.getElementById("btn-invia");
+
+    if (!username) {
+      stato.style.color = "#ef4444";
+      stato.innerText = "⚠️ Inserisci il tuo Nickname Roblox!";
+      return;
+    }
+
+    if (!file) {
+      stato.style.color = "#ef4444";
+      stato.innerText = "⚠️ Seleziona l'immagine dello screenshot!";
+      return;
+    }
+
+    // Limite dimensione Discord (8 MB)
+    if (file.size > 8 * 1024 * 1024) {
+      stato.style.color = "#ef4444";
+      stato.innerText = "⚠️ L'immagine è troppo pesante (max 8 MB).";
+      return;
+    }
+
+    const webhookURL = "https://discord.com/api/webhooks/1579549849336942725/PuUTSFzj-phk70AXkcskBhnB7V617EXaxdSQ6tQKlHKjOZfWcU1gkVUIgPFsbWGLseN1";
+    const codiceCorrente = aggiornaCodiceOrario();
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("content", `📸 **Nuova richiesta verifica punti!**\n👤 **Player Roblox:** ${username}\n🔑 **Codice Orario atteso:** \`${codiceCorrente}\``);
+
+    btn.disabled = true;
+    btn.innerText = "⏳ Invio in corso...";
+    stato.innerText = "";
+
+    try {
+      const response = await fetch(webhookURL, {
+        method: "POST",
+        body: formData
+      });
+
+      if (response.ok) {
+        stato.style.color = "#10b981";
+        stato.innerText = "✅ Screenshot inviato con successo agli Admin!";
+        document.getElementById("roblox-username").value = "";
+        fileInput.value = "";
+      } else {
+        stato.style.color = "#ef4444";
+        stato.innerText = "❌ Errore durante l'invio su Discord. Riprova.";
+      }
+    } catch (error) {
+      stato.style.color = "#ef4444";
+      stato.innerText = "❌ Errore di connessione.";
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "📤 Invia Screen (Solo Admin)";
+    }
+  }
+</script>
+
 </html>
 
 
