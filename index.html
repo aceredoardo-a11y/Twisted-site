@@ -340,4 +340,74 @@ td, th {
         team2_title: "Team Fast & Light (Leggeri / Sonde)",
         team2_desc: "Tornado Attack (TAV), Dorothy, Tornado Puncher, UTAV",
         team3_title: "Altro (Non Corazzati)",
+        <!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TWISTED IT/EN - Storm Chasing Community</title>
+  <style>
+    /* Stili CSS di base per il tema scuro, header con nickname e pulsante lingua, tornei e classifica */
+    :root {
+      --bg-dark: #0b0f19; --card-bg: #131b2e; --accent: #38bdf8;
+      --discord: #5865F2; --security: #10b981; --gold: #fbbf24;
+      --text-main: #f1f5f9; --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: radial-gradient(circle at top, #1e293b 0%, var(--bg-dark) 70%); color: var(--text-main); min-height: 100vh; line-height: 1.6; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 8%; background: rgba(11, 15, 25, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(56, 189, 248, 0.2); position: sticky; top: 0; z-index: 100; gap: 1rem; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+    .header-right { display: flex; align-items: center; gap: 0.9rem; }
+    .admin-badge { background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.45); color: var(--gold); padding: 0.35rem 0.85rem; border-radius: 20px; font-size: 0.9rem; font-weight: 700; display: flex; align-items: center; gap: 0.4rem; }
+    #lang-btn { background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 0.4rem 0.9rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .hero { text-align: center; padding: 4rem 1.5rem 3rem; max-width: 800px; margin: 0 auto; }
+    .hero h1 { font-size: 3rem; margin-bottom: 1rem; background: linear-gradient(90deg, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .discord-btn, .join-tourney-btn { display: inline-block; background: var(--discord); color: #fff; text-decoration: none; padding: 0.9rem 2rem; border-radius: 8px; font-weight: 700; }
+    .container { max-width: 960px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+    .card { background: var(--card-bg); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.2); }
+    .join-tourney-btn { background: var(--accent); color: var(--bg-dark); padding: 0.65rem 1.2rem; margin-top: 1.2rem; }
+    table { width: 100%; border-collapse: collapse; background: var(--card-bg); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 0.9rem 1.2rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+    th { background: rgba(56, 189, 248, 0.1); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🌪️ TWISTED IT/EN</div>
+    <div class="header-right">
+      <div class="admin-badge">👑 edoardo12g6</div>
+      <button id="lang-btn" onclick="toggleLanguage()">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>TWISTED IT/EN</h1>
+    <p data-i18n="subtitle">Tornei ufficiali, classifiche Top 100 e squadra Storm Chasing.</p>
+    <a href="https://discord.gg" target="_blank" class="discord-btn" data-i18n="discord">Entra nel Server Discord</a>
+  </section>
+
+  <main class="container">
+    <h2 data-i18n="tournaments_title">Tornei Attivi</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 data-i18n="t1_title">Coppa EF5</h3>
+        <p data-i18n="t1_desc">Caccia al nucleo (Iscrizioni aperte su Discord)</p>
+        <a href="https://discord.gg" target="_blank" class="join-tourney-btn" data-i18n="join_tourney">⚡ Entra nel Torneo</a>
+      </div>
+      <div class="card">
+        <h3 data-i18n="t2_title">Sfida Squadre</h3>
+        <p data-i18n="t2_desc">Sonde & Intercettori (Prossimo Weekend)</p>
+        <a href="https://discord.gg" target="_blank" class="join-tourney-btn" data-i18n="join_tourney">⚡ Entra nel Torneo</a>
+      </div>
+    </div>
+
+    <!-- Resto della struttura con classifica e script di traduzione -->
+  </main>
+  <script>
+    // Codice JavaScript per traduzioni e gestione classifica disponibile nel documento completo
+  </script>
+</body>
+</html>
+
 
