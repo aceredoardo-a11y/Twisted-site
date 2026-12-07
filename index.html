@@ -66,3 +66,278 @@ td, th {
 </div>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TWISTED IT/EN - Storm Chasing Community</title>
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --card-bg: #131b2e;
+      --accent: #38bdf8;
+      --discord: #5865F2;
+      --security: #10b981;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 8%;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; color: var(--accent); }
+
+    #lang-btn {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    #lang-btn:hover { background: var(--accent); color: var(--bg-dark); }
+
+    .hero { text-align: center; padding: 4rem 1.5rem 3rem; max-width: 800px; margin: 0 auto; }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--text-muted); font-size: 1.2rem; margin-bottom: 2rem; }
+
+    .discord-btn {
+      display: inline-block;
+      background: var(--discord);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(88, 101, 242, 0.4);
+      transition: transform 0.2s;
+    }
+    .discord-btn:hover { transform: translateY(-2px); }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+    h2 {
+      font-size: 1.6rem;
+      margin: 2.5rem 0 1.2rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.8rem;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+    .card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    }
+    .card h3 { color: var(--accent); margin-bottom: 0.5rem; font-size: 1.15rem; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Box Sicurezza & Invio Screen */
+    .security-card {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 1.5rem;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .code-box {
+      background: #0b0f19;
+      border: 1px dashed var(--security);
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 1.2rem;
+      color: var(--security);
+      display: inline-block;
+      margin-top: 0.4rem;
+    }
+    .upload-btn {
+      display: inline-block;
+      background: var(--security);
+      color: #0b0f19;
+      text-decoration: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      width: fit-content;
+      transition: 0.2s;
+    }
+    .upload-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .controls { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    #search-player {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+    .filter-btn {
+      background: var(--card-bg);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .filter-btn.active { background: var(--accent); color: var(--bg-dark); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td { padding: 0.9rem 1.2rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+    th { background: rgba(56, 189, 248, 0.1); color: var(--accent); }
+    tr:nth-child(1) td { color: #fbbf24; font-weight: bold; }
+    tr:nth-child(2) td:first-child { color: #cbd5e1; font-weight: bold; }
+    tr:nth-child(3) td:first-child { color: #d97706; font-weight: bold; }
+
+    .rules-list { list-style: none; }
+    .rules-list li { margin-bottom: 0.7rem; padding-left: 1.4rem; position: relative; color: var(--text-muted); }
+    .rules-list li::before { content: "⚡"; position: absolute; left: 0; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🌪️ TWISTED IT/EN</div>
+    <button id="lang-btn" onclick="toggleLanguage()">EN</button>
+  </header>
+
+  <section class="hero">
+    <h1>TWISTED IT/EN</h1>
+    <p data-i18n="subtitle">Tornei ufficiali, classifiche Top 100 e squadra Storm Chasing.</p>
+    <a href="https://discord.gg" target="_blank" class="discord-btn" data-i18n="discord">Entra nel Server Discord</a>
+  </section>
+
+  <main class="container">
+    <!-- SEZIONE SICUREZZA & SCREEN -->
+    <h2 data-i18n="verify_title">🔒 Convalida Punti & Invio Screen Privato</h2>
+    <div class="security-card">
+      <p data-i18n="verify_desc">Per evitare screen vecchi o falsi, scrivi nella chat di Roblox il seguente <strong>Codice Orario</strong> prima di fare lo screenshot. Gli screen sono privati e visibili solo all'Admin.</p>
+      <div>
+        <span style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="code_label">Codice valido per quest'ora:</span><br>
+        <div class="code-box" id="session-code">CARICAMENTO...</div>
+      </div>
+      <a href="INSERISCI_LINK_MODULO_GOOGLE" target="_blank" class="upload-btn" data-i18n="upload_btn">📤 Invia Screen (Solo Admin)</a>
+    </div>
+
+    <!-- SEZIONE TORNEI ATTIVI -->
+    <h2 data-i18n="tournaments_title">Tornei Attivi</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 data-i18n="t1_title">Coppa EF5</h3>
+        <p data-i18n="t1_desc">Caccia al nucleo (Iscrizioni aperte su Discord)</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="t2_title">Sfida Squadre</h3>
+        <p data-i18n="t2_desc">Sonde & Intercettori (Prossimo Weekend)</p>
+      </div>
+    </div>
+
+    <!-- SEZIONE TEAM VEICOLI -->
+    <h2 data-i18n="teams_title">Team Veicoli</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 data-i18n="team1_title">Team Heavy & Medium (Corazzati)</h3>
+        <p data-i18n="team1_desc">Serie TIV, Serie Dominator, Armadillo</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="team2_title">Team Fast & Light (Leggeri / Sonde)</h3>
+        <p data-i18n="team2_desc">Tornado Attack (TAV), Dorothy, Tornado Puncher, UTAV</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="team3_title">Altro (Non Corazzati)</h3>
+        <p data-i18n="team3_desc">Serie DOW, RaXPol, UMass, KSWB News, Vortex 2, Mezzi EMS, Auto & Pick-up</p>
+      </div>
+    </div>
+
+    <!-- SEZIONE CLASSIFICA TOP 100 -->
+    <h2 data-i18n="leaderboard_title">Classifica Stagione 1 (Top 100)</h2>
+    <div class="controls">
+      <input type="text" id="search-player" placeholder="Cerca giocatore..." oninput="renderTable()">
+      <button class="filter-btn active" id="btn-50" onclick="setLimit(50)">Top 50</button>
+      <button class="filter-btn" id="btn-100" onclick="setLimit(100)">Top 100</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th data-i18n="col_player">Player</th>
+          <th data-i18n="col_points">Punti</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboard-body"></tbody>
+    </table>
+
+    <!-- SEZIONE REGOLAMENTO -->
+    <h2 data-i18n="rules_title">Regolamento Rapido</h2>
+    <div class="card">
+      <ul class="rules-list">
+        <li data-i18n="rule1">È vietato ostacolare intenzionalmente gli altri intercettori durante il rilascio delle sonde.</li>
+        <li data-i18n="rule2">Ogni squadra può schierare massimo 2 veicoli per sessione ufficiale.</li>
+        <li data-i18n="rule3">I punteggi sono validi solo se nello screenshot è visibile il Codice Orario in chat.</li>
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    const translations = {
+      it: {
+        subtitle: "Tornei ufficiali, classifiche Top 100 e squadra Storm Chasing.",
+        discord: "Entra nel Server Discord",
+        verify_title: "🔒 Convalida Punti & Invio Screen Privato",
+        verify_desc: "Per evitare screen vecchi o falsi, scrivi nella chat di Roblox il seguente Codice Orario prima di fare lo screenshot. Gli screen sono privati e visibili solo all'Admin.",
+        code_label: "Codice valido per quest'ora:",
+        upload_btn: "📤 Invia Screen (Solo Admin)",
+        tournaments_title: "Tornei Attivi",
+        t1_title: "Coppa EF5",
+        t1_desc: "Caccia al nucleo (Iscrizioni aperte su Discord)",
+        t2_title: "Sfida Squadre",
+        t2_desc: "Sonde & Intercettori (Prossimo Weekend)",
+        teams_title: "Team Veicoli",
+        team1_title: "Team Heavy & Medium (Corazzati)",
+        team1_desc: "Serie TIV, Serie Dominator, Armadillo",
+        team2_title: "Team Fast & Light (Leggeri / Sonde)",
+        team2_desc: "Tornado Attack (TAV), Dorothy, Tornado Puncher, UTAV",
+        team3_title: "Altro (Non Corazzati)",
+
