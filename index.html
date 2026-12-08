@@ -700,4 +700,186 @@
 <html lang="it">
 <!-- Il codice HTML completo, stili CSS e script JS per TWISTED IT/EN è disponibile nella versione integrale sopra. -->
 </html>
+          <!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TWISTED IT/EN — Storm Chasing</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #090d16; color: #f3f4f6; line-height: 1.5; }
+    header { background: #111827; border-bottom: 1px solid #1f2937; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+    .admin-badge { background: rgba(56, 189, 248, 0.15); border: 1px solid #38bdf8; color: #38bdf8; padding: 6px 14px; border-radius: 99px; font-weight: 700; font-size: 0.9rem; }
+    .lang-btn { background: #1f2937; color: #fff; border: 1px solid #374151; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+    .lang-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+    .hero { text-align: center; padding: 45px 20px 30px; max-width: 800px; margin: 0 auto; }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; color: #38bdf8; margin-bottom: 10px; }
+    .hero p { color: #9ca3af; margin-bottom: 22px; font-size: 1.05rem; }
+    .btn-discord { display: inline-block; background: #5865F2; color: #fff; text-decoration: none; font-weight: 700; padding: 13px 26px; border-radius: 10px; }
+    .btn-discord:hover { background: #4752c4; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; gap: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 22px; }
+    h2 { font-size: 1.3rem; margin-bottom: 14px; color: #fff; }
+    .code-box { background: #070b12; border: 1px dashed #38bdf8; border-radius: 10px; padding: 14px; text-align: center; margin: 14px 0; }
+    .code-val { font-family: monospace; font-size: 1.7rem; font-weight: 800; color: #38bdf8; letter-spacing: 2px; vertical-align: middle; }
+    .btn-copy { background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 700; margin-left: 10px; }
+    input[type="text"], input[type="file"] { width: 100%; padding: 11px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #374151; background: #070b12; color: #fff; }
+    .btn-send { width: 100%; background: #10b981; color: #fff; border: none; padding: 13px; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; }
+    .btn-send:disabled { opacity: 0.5; }
+    .item-box { background: #0b101b; border: 1px solid #1f2937; border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+    .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 5px; margin-bottom: 5px; background: rgba(16,185,129,0.15); color: #10b981; }
+    .tag.soon { background: rgba(245,158,11,0.15); color: #f59e0b; }
+    .lb-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .f-btn { background: #0b101b; color: #9ca3af; border: 1px solid #374151; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .f-btn.active { background: #38bdf8; color: #090d16; border-color: #38bdf8; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #1f2937; }
+    th { color: #9ca3af; font-size: 0.85rem; text-transform: uppercase; }
+    .pts { background: rgba(56,189,248,0.15); color: #38bdf8; padding: 3px 9px; border-radius: 6px; font-weight: 700; }
+    .rules li { list-style: none; background: #0b101b; border-left: 3px solid #38bdf8; padding: 10px 14px; margin-bottom: 8px; border-radius: 0 8px 8px 0; }
+    footer { text-align: center; padding: 25px; color: #6b7280; font-size: 0.9rem; margin-top: 20px; border-top: 1px solid #1f2937; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="admin-badge">👑 edoardo12g6</div>
+    <button class="lang-btn" id="lang-btn">🌐 EN</button>
+  </header>
+
+  <section class="hero">
+    <h1>TWISTED IT/EN</h1>
+    <p id="t-hero-desc">Tornei ufficiali, classifiche Top 100 e squadra Storm Chasing su Roblox.</p>
+    <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn-discord" id="t-discord">💬 Entra nel Server Discord</a>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <!-- CONVALIDA SCREEN -->
+      <section class="card">
+        <h2 id="t-verify-title">🔒 Convalida Punti & Invio Screen</h2>
+        <p style="color:#9ca3af; font-size:0.9rem;" id="t-verify-desc">Scrivi nella chat di Roblox il Codice Orario qui sotto prima di fare lo screenshot. Gli screen arrivano in privato all'Admin.</p>
+        <div class="code-box">
+          <div style="font-size:0.85rem; color:#9ca3af; margin-bottom:4px;" id="t-code-lbl">Codice valido per quest'ora:</div>
+          <span id="codice-orario" class="code-val">TW-00-0000</span>
+          <button type="button" class="btn-copy" id="btn-copy">📋 Copia</button>
+        </div>
+        <form id="form-screen">
+          <input type="text" id="roblox-user" placeholder="Username Roblox" required>
+          <input type="file" id="screen-file" accept="image/*" required>
+          <button type="submit" id="btn-invia" class="btn-send">📤 Invia Screen (Solo Admin)</button>
+        </form>
+        <p id="stato-invio" style="margin-top:10px; font-weight:700; text-align:center;"></p>
+      </section>
+
+      <!-- TORNEI & REGOLAMENTO -->
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <section class="card">
+          <h2 id="t-tourn-title">🏆 Tornei Attivi</h2>
+          <div class="item-box">
+            <span class="tag" id="t-badge1">ISCRIZIONI APERTE</span>
+            <h3 id="t-t1-title">Coppa EF5</h3>
+            <p style="color:#9ca3af; font-size:0.9rem;" id="t-t1-desc">Caccia al nucleo — Sfida ad alto rischio su Discord.</p>
+          </div>
+          <div class="item-box" style="margin-bottom:0;">
+            <span class="tag soon" id="t-badge2">PROSSIMO WEEKEND</span>
+            <h3 id="t-t2-title">Sfida Squadre</h3>
+            <p style="color:#9ca3af; font-size:0.9rem;" id="t-t2-desc">Sonde & Intercettori — Coordinazione di team.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 id="t-rules-title">📜 Regolamento Rapido</h2>
+          <ul class="rules">
+            <li id="t-r1">📸 Lo screenshot deve mostrare chiaramente il Codice Orario in chat.</li>
+            <li id="t-r2">🚫 Vietato modificare immagini o usare screen di ore precedenti.</li>
+            <li id="t-r3">🤝 Rispetto obbligatorio tra i membri del clan e durante i tornei.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- CLASSIFICA STAGIONE 1 -->
+    <section class="card">
+      <div class="lb-top">
+        <h2 style="margin:0;" id="t-lb-title">📊 Classifica Stagione 1</h2>
+        <div>
+          <button type="button" class="f-btn active" id="btn-top50">Top 50</button>
+          <button type="button" class="f-btn" id="btn-top100">Top 100</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th id="t-th-player">Giocatore</th>
+            <th id="t-th-team">Team</th>
+            <th id="t-th-pts">Punti</th>
+          </tr>
+        </thead>
+        <tbody id="classifica-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>TWISTED IT/EN Community • Admin: <strong>edoardo12g6</strong></footer>
+
+  <script>
+    // 1. DATI CLASSIFICA (Modifica qui per aggiungere o aggiornare giocatori)
+    const giocatori = [
+      { nome: "edoardo12g6", team: "Heavy & Medium", punti: 1500 },
+      { nome: "StormKing_IT", team: "Heavy & Medium", punti: 1250 },
+      { nome: "TIV2_Master", team: "Fast & Light", punti: 1100 },
+      { nome: "VortexHunter", team: "Heavy & Medium", punti: 950 }
+    ];
+
+    let limiteClassifica = 50;
+    function renderClassifica() {
+      const tbody = document.getElementById("classifica-body");
+      const ordinati = [...giocatori].sort((a, b) => b.punti - a.punti).slice(0, limiteClassifica);
+      tbody.innerHTML = ordinati.map((g, i) => {
+        const pos = i === 0 ? "🥇 1" : i === 1 ? "🥈 2" : i === 2 ? "🥉 3" : (i + 1);
+        return `<tr><td><strong>${pos}</strong></td><td>${g.nome}</td><td>${g.team}</td><td><span class="pts">${g.punti} pt</span></td></tr>`;
+      }).join("");
+    }
+    renderClassifica();
+
+    document.getElementById("btn-top50").onclick = function() {
+      limiteClassifica = 50;
+      this.classList.add("active");
+      document.getElementById("btn-top100").classList.remove("active");
+      renderClassifica();
+    };
+    document.getElementById("btn-top100").onclick = function() {
+      limiteClassifica = 100;
+      this.classList.add("active");
+      document.getElementById("btn-top50").classList.remove("active");
+      renderClassifica();
+    };
+
+    // 2. CODICE ORARIO & COPIA
+    function generaCodice() {
+      const now = new Date();
+      const h = now.getUTCHours();
+      const seed = ((now.getUTCFullYear() * 31 + (now.getUTCMonth() + 1)) * 31 + now.getUTCDate()) * 24 + h;
+      const num = (seed * 7919) % 9000 + 1000;
+      const code = `TW-${String(h).padStart(2, "0")}-${num}`;
+      document.getElementById("codice-orario").textContent = code;
+      return code;
+    }
+    let codiceAttuale = generaCodice();
+    setInterval(() => { codiceAttuale = generaCodice(); }, 60000);
+
+    document.getElementById("btn-copy").onclick = function() {
+      navigator.clipboard.writeText(codiceAttuale);
+      const old = this.textContent;
+      this.textContent = "✅";
+      setTimeout(() => { this.textContent = old; }, 1500);
+    };
+
+    // 3. INVIO SCREEN AL WEBHOOK DISCORD
+
+          
 
